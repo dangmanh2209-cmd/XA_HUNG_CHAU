@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vùng đất Hùng Châu</title>
+
+<style>
+
+/* CÀI ĐẶT CHUNG */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F8F6F0;
+    color: #222222;
+    overflow-x: hidden;
+}
+
+/* LOGO */
+
+.logo {
+    position: absolute;
+    top: 15px;
+    left: 5.6%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1001;
+    cursor: pointer;
+    animation: logoIn 1s ease;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #172B32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.logo-icon:hover {
+    transform: rotate(360deg);
+}
+
+.logo h2 {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: 25px;
+    color: #172B32;
+}
+
+.logo p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+    color: #777777;
+}
+
+/* MENU ẨN BÊN PHẢI */
+
+.menu-drawer {
+    position: fixed;
+    top: 25px;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100vw - 10px);
+    transform: translateX(calc(100% - 55px));
+    transition: transform 0.5s ease;
+}
+
+.menu-drawer:hover {
+    transform: translateX(0);
+}
+
+.menu-panel {
+    order: 2;
+    background: #172B32;
+    padding: 22px 25px;
+    border: 1px solid #DADADA;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 5px 25px #00000020;
+}
+
+.menu-panel nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.menu-panel nav a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu-panel nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: #C65D40;
+    transition: width 0.3s ease;
+}
+
+.menu-panel nav a:hover,
+.menu-panel nav a.active {
+    color: #E5AA54;
+    transform: translateY(-4px);
+}
+
+.menu-panel nav a:hover::after,
+.menu-panel nav a.active::after {
+    width: 100%;
+}
+
+/* NÚT MỞ MENU */
+
+.menu-trigger {
+    order: 1;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #172B32;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    border-radius: 12px 0 0 12px;
+    transition: 0.3s;
+}
+
+.menu-trigger:hover {
+    background: #C65D40;
+}
+
+/* CÁC TRANG */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    animation: pageIn 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TRANG CHỦ */
+
+.hero {
+    min-height: 100vh;
+    padding: 140px 5.6% 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.content {
+    width: 48%;
+    animation: contentIn 1s ease;
+}
+
+.number {
+    display: inline-block;
+    background: #C65D40;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.location {
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #666666;
+}
+
+.hero h1 {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(65px, 7vw, 100px);
+    margin: 25px 0 15px;
+    color: #172B32;
+}
+
+.subtitle {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(23px, 2.5vw, 30px);
+    font-style: italic;
+    font-weight: bold;
+    color: #C65D40;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.description {
+    color: #555555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 20px 30px;
+    border-radius: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #C65D40;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #A84630;
+    transform: translateY(-5px);
+}
+
+.btn-secondary {
+    border: 1px solid #172B32;
+    color: #172B32;
+}
+
+.btn-secondary:hover {
+    background: #172B32;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.hero-image {
+    width: 49%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 14px;
+    animation: imageIn 1.2s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s;
+}
+
+.hero-image:hover img {
+    transform: scale(1.06);
+}
+
+/* TIÊU ĐỀ CÁC MỤC */
+
+.section-content {
+    padding: 140px 5.6% 70px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #C65D40;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.section-heading h1 {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 60px);
+    margin: 18px 0;
+    color: #172B32;
+}
+
+.section-heading p {
+    color: #555555;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* THẺ NỘI DUNG */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2E2;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.info-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-card h2 {
+    color: #C65D40;
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: 23px;
+    padding: 20px 18px 10px;
+} 
+
+.info-card p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 18px 22px;
+}
+
+/* VIDEO */
+
+.video-section {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.video-section span {
+    color: #C65D40;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.video-section h2 {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(26px, 3vw, 36px);
+    color: #172B32;
+    margin: 14px 0 28px;
+}
+
+.video-frame {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #172B32;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+    object-fit: cover;
+}
+
+/* KHUNG ĐỌC CHI TIẾT */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: #172B32E6;
+}
+
+.modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 890px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 55px 55px 45px;
+    box-shadow: 0 25px 60px #00000060;
+    animation: modalIn 0.35s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #172B32;
+    color: #FFFFFF;
+    font-size: 26px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-close:hover {
+    background: #C65D40;
+    transform: rotate(90deg);
+}
+
+.modal-tag {
+    color: #C65D40;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.modal-title {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.25;
+    color: #172B32;
+    margin: 14px 0 22px;
+}
+
+.modal-text {
+    color: #444444;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.9;
+}
+
+.modal-subtitle {
+    font-family: Cambria, "Times New Roman", serif;
+    font-size: clamp(19px, 1.9vw, 25px);
+    font-style: italic;
+    color: #C65D40;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.modal-article {
+    margin-top: 24px;
+}
+
+.modal-article p {
+    color: #444444;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.modal-figure {
+    margin: 12px 0 0;
+}
+
+.modal-figure img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.modal-figure figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    font-style: italic;
+    color: #777777;
+}
+
+.detail-data {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.info-card {
+    cursor: pointer;
+}
+
+/* ANIMATION */
+
+@keyframes logoIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes contentIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        padding-top: 130px;
+    }
+
+    .content,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+    .menu-panel nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        max-width: 280px;
+    }
+
+    .menu-panel {
+        padding: 15px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-overlay {
+        padding: 15px;
+    }
+
+    .modal-box {
+        padding: 45px 24px 30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+
+<div class="logo" onclick="showPage('trangchu');" title="Về trang chủ">
+    <div class="logo-icon">
+        <img src="images/logo.gif" alt="Logo Hùng Châu">
+    </div>
+    <div>
+        <h2>Hùng Châu</h2>
+        <p>Vùng đất Hùng Châu</p>
+    </div>
+</div>
+
+<!-- MENU -->
+
+<div class="menu-drawer">
+
+    <div class="menu-trigger">☰</div>
+
+    <div class="menu-panel">
+        <nav>
+            <a href="#" onclick="showPage('trangchu', this); return false;">Trang chủ</a>
+            <a href="#" onclick="showPage('diemden', this); return false;">Điểm đến</a>
+            <a href="#" onclick="showPage('vungdat', this); return false;">Vùng đất</a>
+            <a href="#" onclick="showPage('lehoi', this); return false;">Lễ hội</a>
+            <a href="#" onclick="showPage('langnghe', this); return false;">Làng nghề</a>
+            <a href="#" onclick="showPage('amthuc', this); return false;">Ẩm thực</a>
+            <a href="#" onclick="showPage('thuvien', this); return false;">Thư viện</a>
+        </nav>
+    </div>
+
+</div>
+
+<!-- 1. TRANG CHỦ -->
+
+<div id="trangchu" class="page active">
+
+    <section class="hero">
+
+        <div class="content">
+
+            <span class="number">01</span>
+            <span class="location">XÃ Hùng CHÂU, NGHỆ AN</span>
+
+            <h1>Hùng Châu</h1>
+
+            <div class="subtitle">
+                Khám phá vẻ đẹp quê hương
+            </div>
+
+            <p class="description">
+                Cùng tìm hiểu những nét đẹp về thiên nhiên,
+                văn hóa, con người và cuộc sống của vùng đất Hùng Châu.
+            </p>
+
+            <div class="buttons">
+                <a href="#" class="btn btn-primary"
+                   onclick="showPage('diemden'); return false;">
+                    Khám phá
+                </a>
+
+                <a href="#" class="btn btn-secondary"
+                   onclick="showPage('vungdat'); return false;">
+                    Tìm hiểu
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="imgier\hoidongNTM_20191210104255.jpg"
+                 alt="Hùng Châu">
+        </div>
+
+    </section>
+
+</div>
+
+<!-- 2. ĐIỂM ĐẾN -->
+
+<div id="diemden" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>KHÁM PHÁ</span>
+            <h1>Điểm Đến</h1>
+            <p>Những địa điểm và cảnh đẹp đáng khám phá tại quê hương Hùng Châu.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="imgier\Screenshot 2026-11-25 175622.png" >
+                <h2>địa điểm lịch sử</h2>
+                <p> Khám phá Nhà tưởng niệm đồng chí Phùng Chí Kiên và Đình Long Ân </p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Nơi lưu giữ những dấu ấn lịch sử của quê hương</p>
+                    <p>Nhà tưởng niệm đồng chí Phùng Chí Kiên là nơi tưởng nhớ người con ưu tú của quê hương — một chiến sĩ cách mạng tiền bối đã dành trọn cuộc đời cho sự nghiệp giải phóng dân tộc. Công trình được xây dựng trang nghiêm, trở thành địa chỉ đỏ để giáo dục truyền thống cho thế hệ trẻ.</p>
+                    <p>Cách đó không xa là Đình Long Ân, ngôi đình cổ gắn bó với đời sống tín ngưỡng và sinh hoạt cộng đồng của người dân địa phương. Ghé thăm hai địa điểm này, du khách sẽ hiểu thêm về lịch sử và truyền thống của vùng đất Hải Châu.</p>
+                    <p class="detail-caption">Nhà tưởng niệm đồng chí Phùng Chí Kiên — địa chỉ đỏ của quê hương.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="imgier\DJI_0141-Rs.jpg">
+                <h2>Khu Vui Chơi Giải Trí</h2>
+                <p>Tìm hiểu hoạt dồng vui chơi và giải trí của người dân địa phương.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Không gian vui chơi giữa thiên nhiên</p>
+                    <p>Khu vui chơi giải trí là điểm đến quen thuộc của người dân và du khách mỗi dịp cuối tuần. Với không gian thoáng đãng bên hồ nước, nơi đây có nhiều trò chơi hấp dẫn dành cho cả trẻ em và người lớn.</p>
+                    <p>Những máng trượt nước nhiều màu sắc, khu vui chơi liên hoàn và các trò chơi dân gian tạo nên bầu không khí sôi động. Đây là nơi lý tưởng để cả gia đình cùng thư giãn sau những ngày làm việc căng thẳng.</p>
+                    <p class="detail-caption">Khu vui chơi rộng rãi, phù hợp cho cả gia đình.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="imgier\images.jpg" alt="Thiên nhiên">
+                <h2>Cảnh đẹp ngôi chùa và thiên nhiên</h2>
+                <p>Ghi lại những khung cảnh thiên nhiên gần gũi và bình yên.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Chốn bình yên giữa núi rừng và biển cả</p>
+                    <p>Ngôi chùa nằm tựa lưng vào sườn núi, hướng ra biển khơi, mang vẻ đẹp vừa cổ kính vừa thanh tịnh. Tượng Phật uy nghiêm đứng giữa trời biển là điểm nhấn nổi bật của cảnh quan nơi đây.</p>
+                    <p>Từ chùa nhìn ra xa, du khách có thể ngắm trọn vẻ đẹp của vùng biển và những cánh đồng trải dài. Không khí trong lành cùng khung cảnh yên bình khiến nơi đây trở thành điểm dừng chân đáng nhớ của hành trình về Hùng Châu.</p>
+                    <p class="detail-caption">Ngôi chùa thanh tịnh, hướng ra biển khơi.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-section">
+            <span>VIDEO</span>
+            <h2>Ngắm Hùng Châu qua video</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" poster="images/bien.jpg">
+                    <source src="videos\snaptik.vn_7632307282491034901.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 3. VÙNG ĐẤT -->
+
+<div id="vungdat" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>TÌM HIỂU</span>
+            <h1>Vùng đất Hùng Châu</h1>
+            <p>Khám phá lịch sử, văn hóa và những nét đặc trưng của quê hương.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="images/dienhoang.jpg" alt="Lịch sử">
+                <h2>Lịch sử hình thành</h2>
+                <p>Tìm hiểu những dấu mốc và quá trình phát triển của vùng đất qua thời gian.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Dấu ấn của thời gian trên vùng đất ven biển</p>
+                    <p>Trải qua nhiều thế hệ, vùng đất Hùng Châu từ những cồn cát hoang sơ đã dần trở thành nơi sinh sống của những cư dân ven biển. Những dấu mốc lịch sử ấy còn in đậm trong câu chuyện của các bậc cao niên nơi đây.</p>
+                    <p>Ngày nay, bên cạnh những công trình mới, làng quê vẫn giữ được nét cổ kính với đình làng, giếng cổ và những con đường quen thuộc. Đó là minh chứng cho sự phát triển bền bỉ của quê hương qua bao thăng trầm.</p>
+                    <p class="detail-caption">Những dấu mốc góp phần làm nên lịch sử vùng đất.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/dienkim.jpg" alt="Con người"> 
+                <h2>Con người quê hương</h2>
+                <p>Giới thiệu những con người cần cù, thân thiện và gắn bó với quê hương.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Cần cù, thân thiện và giàu lòng mến khách</p>
+                    <p>Người dân Hùng Châu quanh năm gắn bó với biển cả, chịu thương chịu khó và luôn sẵn lòng giúp đỡ nhau trong cuộc sống. Nụ cười mộc mạc của họ để lại ấn tượng khó phai trong lòng du khách.</p>
+                    <p>Bên mâm cơm giản dị hay trên những con thuyền ra khơi, tình cảm gia đình và tình làng nghĩa xóm luôn được gìn giữ. Đó chính là nét đẹp làm nên hồn cốt của con người nơi đây.</p>
+                    <p class="detail-caption">Những con người bình dị, thân thiện của quê hương.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/dienhai.jpg" alt="Văn hóa">
+                <h2>Nét đẹp văn hóa</h2>
+                <p>Khám phá phong tục, tập quán và những nét sinh hoạt truyền thống.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Phong tục, tập quán còn mãi với thời gian</p>
+                    <p>Đời sống văn hóa của Hùng Châu gắn liền với những phong tục truyền thống như thờ cúng tổ tiên, cúng cá biển và các nghi lễ cầu mùa. Mỗi phong tục mang một ý nghĩa riêng, thể hiện lòng biết ơn và ước vọng của người dân.</p>
+                    <p>Vào các dịp lễ, bà con lại quây quần gói bánh, chung tay chuẩn bị cho ngày hội. Những nét sinh hoạt ấy được truyền từ đời này sang đời khác, góp phần lưu giữ bản sắc quê hương.</p>
+                    <p class="detail-caption">Nét sinh hoạt truyền thống được gìn giữ qua nhiều thế hệ.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-section">
+            <span>VIDEO</span>
+            <h2>Hành trình khám phá vùng đất</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" poster="images/dienhoang.jpg">
+                    <source src="videos\snaptik.vn_7701951458748534022.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 4. LỄ HỘI -->
+
+<div id="lehoi" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>VĂN HÓA</span>
+            <h1>Lễ hội truyền thống</h1>
+            <p>Tìm hiểu những hoạt động văn hóa và sinh hoạt cộng đồng tại địa phương.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="images/lehoi1.jpg" alt="Lễ hội">
+                <h2>Lễ hội truyền thống</h2>
+                <p>Những hoạt động văn hóa góp phần lưu giữ bản sắc quê hương.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Ngày hội của cả cộng đồng</p>
+                    <p>Lễ hội là dịp để người dân Hùng Châu tụ họp, tưởng nhớ các bậc tiền nhân và cầu mong một năm mưa thuận gió hòa. Không khí những ngày hội rộn rã từ sân đình cho đến bãi biển.</p>
+                    <p>Trong lễ hội, các trò chơi dân gian như kéo co, đua thuyền và hát dân ca được tổ chức, thu hút đông đảo người dân và du khách. Đó là sợi dây kết nối các thế hệ và gìn giữ truyền thống của quê hương.</p>
+                    <p class="detail-caption">Không khí lễ hội rộn ràng, đậm đà bản sắc quê hương.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/lehoi2.jpg" alt="Sinh hoạt cộng đồng">
+                <h2>Sinh hoạt cộng đồng</h2>
+                <p>Nơi mọi người cùng gặp gỡ, giao lưu và gìn giữ những giá trị truyền thống.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Nơi mọi người cùng gặp gỡ, sẻ chia</p>
+                    <p>Những buổi sinh hoạt văn hóa, thể thao luôn được người dân hưởng ứng nhiệt tình. Sân nhà văn hóa thôn mỗi tối lại sáng đèn, tiếng nói cười rộn rã sau một ngày lao động.</p>
+                    <p>Cộng đồng luôn chung tay trong các công việc chung: làm đường, dọn vệ sinh bãi biển, giúp đỡ các gia đình khó khăn. Tinh thần đoàn kết ấy là giá trị quý báu của quê hương.</p>
+                    <p class="detail-caption">Sinh hoạt cộng đồng gắn kết tình làng nghĩa xóm.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/danhca.jpg" alt="Văn hóa biển">
+                <h2>Văn hóa miền biển</h2>
+                <p>Những nét văn hóa gắn liền với cuộc sống và công việc của người dân vùng biển.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Hơi thở của cuộc sống bên sóng nước</p>
+                    <p>Văn hóa miền biển Hùng Châu thể hiện qua những câu hò, điệu lý và cách ứng xử thân thiện của ngư dân. Biển không chỉ là nguồn sống mà còn là một phần tâm hồn của vùng đất.</p>
+                    <p>Các lễ cúng cá biển, lễ cầu ngư và tục lệ trước mỗi chuyến ra khơi phản ánh sự tôn kính thiên nhiên của người dân. Những giá trị ấy đã làm nên bản sắc riêng của văn hóa miền biển.</p>
+                    <p class="detail-caption">Văn hóa gắn liền với biển cả và công việc mưu sinh.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-section">
+            <span>VIDEO</span>
+            <h2>Không khí lễ hội quê hương</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" poster="images/lehoi1.jpg">
+                    <source src="videos/hung-chau.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 5. LÀNG NGHỀ -->
+
+<div id="langnghe" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>TRUYỀN THỐNG</span>
+            <h1>Làng nghề</h1>
+            <p>Tìm hiểu những nghề truyền thống và hoạt động lao động của người dân.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="images/luoica.jpg" alt="Đan lưới">
+                <h2>Nghề đan lưới</h2>
+                <p>Công việc đòi hỏi sự khéo léo và kinh nghiệm của người dân miền biển.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Sự khéo léo trong từng mắt lưới</p>
+                    <p>Đan lưới là nghề truyền thống của nhiều gia đình ven biển. Bằng đôi bàn tay khéo léo, người thợ kiên nhẫn đan từng mắt lưới đều tăm tắp, chuẩn bị cho những chuyến ra khơi.</p>
+                    <p>Công việc này đòi hỏi kinh nghiệm và sự tỉ mỉ, nhưng đó cũng là cách giữ gìn nghề của cha ông. Nhiều người dân vẫn vừa đan lưới vừa trò chuyện, tạo nên nhịp sống bình dị của làng chài.</p>
+                    <p class="detail-caption">Những tấm lưới được đan tay tỉ mỉ để chuẩn bị ra khơi.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/catrich.jpg" alt="Chế biến cá">
+                <h2>Chế biến hải sản</h2>
+                <p>Giới thiệu các hoạt động chế biến và bảo quản hải sản truyền thống.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Hương vị biển cả qua bàn tay người dân</p>
+                    <p>Hải sản sau khi đánh bắt được người dân chế biến và bảo quản theo cách truyền thống như phơi khô, ướp mắm, hấp hay nướng. Mỗi cách chế biến đều giữ trọn vị tươi ngon của biển cả.</p>
+                    <p>Từ những nguyên liệu tươi ngon nhất, người dân làm nên những sản phẩm đặc trưng của quê hương. Du khách đến đây thường tìm mua hải sản khô và mắm để làm quà cho người thân.</p>
+                    <p class="detail-caption">Hải sản được chế biến và bảo quản theo cách truyền thống.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/muctuoi.jpg" alt="Đánh bắt">
+                <h2>Nghề đánh bắt</h2>
+                <p>Công việc gắn bó lâu đời với cuộc sống của nhiều gia đình vùng biển.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Ra khơi với niềm tin và hy vọng</p>
+                    <p>Nghề đánh bắt đã gắn bó với người dân Hùng Châu từ nhiều đời. Mỗi sớm mai, những con thuyền rời bến, mang theo hy vọng về một chuyến cá bội thu.</p>
+                    <p>Công việc trên biển luôn đối mặt với sóng gió, đòi hỏi lòng can đảm và kinh nghiệm của ngư dân. Khi về bờ, cá tôm được bán cho thương lái, mang lại nguồn thu nuôi sống bao gia đình.</p>
+                    <p class="detail-caption">Những chuyến ra khơi nuôi sống bao thế hệ người dân.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-section">
+            <span>VIDEO</span>
+            <h2>Nhịp sống làng nghề</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" poster="images/luoica.jpg">
+                    <source src="videos/hung-chau.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 6. ẨM THỰC -->
+
+<div id="amthuc" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>HƯƠNG VỊ QUÊ HƯƠNG</span>
+            <h1>Ẩm thực</h1>
+            <p>Khám phá những món ăn và hương vị đặc trưng của vùng đất ven biển.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="images/haisan.jpg" alt="Hải sản">
+                <h2>Hải sản tươi sống</h2>
+                <p>Những loại hải sản phong phú mang hương vị đặc trưng của vùng biển.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Món quà tươi ngon của biển cả</p>
+                    <p>Hải sản ở Hùng Châu phong phú với tôm, cua, ghẹ, sò và nhiều loại cá biển. Nhờ đánh bắt gần bờ, hải sản luôn tươi ngon và giữ được vị ngọt tự nhiên.</p>
+                    <p>Chỉ cần hấp sơ hoặc nướng trên than hồng, thực khách đã có một bữa ăn đậm đà hương vị biển. Hải sản tươi sống là món ăn được người dân và du khách yêu thích nhất khi ghé thăm vùng đất này.</p>
+                    <p class="detail-caption">Hải sản tươi ngon, đậm vị mặn mòi của biển.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/muctuoi.jpg" alt="Mực">
+                <h2>Món ngon từ mực</h2>
+                <p>Mực có thể được chế biến thành nhiều món ăn hấp dẫn và đậm đà.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Mềm ngọt, đậm đà khó quên</p>
+                    <p>Mực tươi là nguyên liệu quen thuộc trong bữa cơm của người dân vùng biển. Mực có thể chế biến thành nhiều món như hấp, nướng, xào chua ngọt hay nhồi thịt.</p>
+                    <p>Mỗi món mang một hương vị riêng, nhưng mực nướng chấm nước sốt chua ngọt vẫn là món được yêu thích nhất. Vị ngọt tự nhiên của mực hòa cùng khói than tạo nên hương thơm hấp dẫn.</p>
+                    <p class="detail-caption">Mực nướng vàng, thơm lừng — món ngon khó cưỡng.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/catrich.jpg" alt="Cá biển">
+                <h2>Các món cá biển</h2>
+                <p>Những món ăn dân dã được chế biến từ nguồn cá biển tươi ngon.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Dân dã mà đậm tình quê</p>
+                    <p>Cá biển ở Hùng Châu được chế biến thành những món ăn dân dã như cá nướng, canh cá, cá kho tộ. Nguyên liệu tươi ngon đã làm nên hương vị khó quên của từng món.</p>
+                    <p>Món cá kho tộ với nước mắm đậm đà là món ăn quen thuộc trong bữa cơm gia đình. Bên cạnh đó, canh cá nấu chua mát lành cũng được nhiều người yêu thích mỗi dịp hè.</p>
+                    <p class="detail-caption">Món ăn từ cá biển thơm ngon, đậm hương vị quê nhà.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- 7. THƯ VIỆN -->
+
+<div id="thuvien" class="page">
+
+    <div class="section-content">
+
+        <div class="section-heading">
+            <span>HÌNH ẢNH</span>
+            <h1>Thư viện</h1>
+            <p>Lưu giữ những khoảnh khắc đẹp về thiên nhiên, con người và quê hương.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="info-card">
+                <img src="images/anh1.jpg" alt="Cảnh đẹp quê hương">
+                <h2>Cảnh đẹp quê hương</h2>
+                <p>Những hình ảnh ghi lại vẻ đẹp bình dị của vùng đất Hùng Châu.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Những khung hình bình dị mà thân thương</p>
+                    <p>Mỗi góc nhỏ của Hùng Châu đều mang một vẻ đẹp riêng: từ bãi biển sớm mai, con đường làng rợp bóng mát đến mái nhà đơn sơ bên vườn rau.</p>
+                    <p>Thư viện ảnh tại đây là nơi lưu giữ những khoảnh khắc đẹp của quê hương qua các mùa. Qua từng khung hình, người xem cảm nhận được sự bình yên và đáng yêu của vùng đất này.</p>
+                    <p class="detail-caption">Vẻ đẹp bình dị của vùng đất Hùng Châu.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/anh2.jpg" alt="Cuộc sống người dân">
+                <h2>Cuộc sống người dân</h2>
+                <p>Những khoảnh khắc đời thường trong cuộc sống và lao động.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Đời thường giản dị mà ấm áp</p>
+                    <p>Những bức ảnh về cuộc sống người dân ghi lại nhịp sinh hoạt quen thuộc: người ra khơi từ sớm, em nhỏ đến trường, các bà các mẹ vừa làm vừa trò chuyện.</p>
+                    <p>Trong những khoảnh khắc đời thường ấy, tình làng nghĩa xóm và sự tần tảo của con người hiện lên rõ nét. Đó là những giá trị giản dị nhưng bền lâu của quê hương.</p>
+                    <p class="detail-caption">Những khoảnh khắc đời thường trong cuộc sống lao động.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <img src="images/anh3.jpg" alt="Thiên nhiên">
+                <h2>Thiên nhiên</h2>
+                <p>Những khung hình đẹp về cảnh vật và môi trường quê hương.</p>
+                <div class="detail-data">
+                    <p class="detail-subtitle">Điểm chạm giữa đất trời và biển cả</p>
+                    <p>Thiên nhiên Hùng Châu hài hòa với biển xanh, cát trắng và những rặng cây ven bờ. Ánh nắng, gió biển và hơi muối tạo nên một không gian trong lành, dễ chịu.</p>
+                    <p>Đây là nơi lý tưởng để tản bộ, ngắm bình minh và tận hưởng không khí yên bình. Vẻ đẹp ấy cần được giữ gìn để quê hương mãi xanh sạch.</p>
+                    <p class="detail-caption">Khung cảnh yên bình của thiên nhiên quê hương.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="video-section">
+            <span>VIDEO</span>
+            <h2>Thư viện video</h2>
+            <div class="video-frame">
+                <video controls preload="metadata" poster="images/anh1.jpg">
+                    <source src="videos/hung-chau.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- KHUNG ĐỌC CHI TIẾT -->
+
+<div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()" aria-label="Đóng">×</button>
+        <span class="modal-tag" id="modal-tag"></span>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <p class="modal-text" id="modal-text"></p>
+        <div class="modal-article" id="modal-article"></div>
+        <figure class="modal-figure" id="modal-figure">
+            <img id="modal-image" alt="">
+            <figcaption id="modal-caption"></figcaption>
+        </figure>
+    </div>
+</div>
+
+<!-- JAVASCRIPT CHUYỂN MỤC -->
+
+<script>
+
+function showPage(pageName, clickedLink) {
+
+    // Ẩn tất cả các trang
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    // Hiện trang được chọn
+    document.getElementById(pageName).classList.add("active");
+
+    // Bỏ màu đang chọn của menu cũ
+    let links = document.querySelectorAll(".menu-panel nav a");
+
+    links.forEach(function(link) {
+        link.classList.remove("active");
+    });
+
+    // Đánh dấu mục menu đang chọn
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    } else {
+        links.forEach(function(link) {
+            if (link.getAttribute("onclick").includes(pageName)) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    // Trở về đầu trang
+    window.scrollTo(0, 0);
+}
+
+// MỞ KHUNG ĐỌC CHI TIẾT KHI BẤM VÀO THẺ NỘI DUNG
+
+function openModal(card) {
+
+    let heading = card.closest(".page").querySelector(".section-heading h1");
+    let img = card.querySelector("img");
+    let data = card.querySelector(".detail-data");
+    let subtitle = data ? data.querySelector(".detail-subtitle") : null;
+    let caption = data ? data.querySelector(".detail-caption") : null;
+
+    document.getElementById("modal-tag").textContent =
+        heading ? heading.textContent : "Hùng Châu";
+
+    document.getElementById("modal-title").textContent =
+        card.querySelector("h2").textContent;
+
+    document.getElementById("modal-subtitle").textContent =
+        subtitle ? subtitle.textContent : "";
+
+    document.getElementById("modal-text").textContent =
+        card.querySelector("p").textContent;
+
+    let article = document.getElementById("modal-article");
+    article.innerHTML = "";
+
+    if (data) {
+        data.querySelectorAll("p").forEach(function(p) {
+            if (p.classList.contains("detail-subtitle") ||
+                p.classList.contains("detail-caption")) {
+                return;
+            }
+            let clone = document.createElement("p");
+            clone.textContent = p.textContent;
+            article.appendChild(clone);
+        });
+    }
+
+    let figure = document.getElementById("modal-figure");
+    let modalImage = document.getElementById("modal-image");
+
+    if (img && img.getAttribute("src")) {
+        modalImage.onerror = function() {
+            figure.style.display = "none";
+        };
+        modalImage.src = img.getAttribute("src");
+        modalImage.alt = img.alt || "";
+        figure.style.display = "block";
+    } else {
+        modalImage.removeAttribute("src");
+        figure.style.display = "none";
+    }
+
+    document.getElementById("modal-caption").textContent =
+        caption ? caption.textContent : "";
+
+    document.getElementById("modal-overlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("modal-overlay").classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".info-card").forEach(function(card) {
+    card.addEventListener("click", function() {
+        openModal(card);
+    });
+});
+
+// Bấm ra ngoài khung hoặc nhấn Esc để thoát
+document.getElementById("modal-overlay").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+</script>
+
+</body>
+</html>
